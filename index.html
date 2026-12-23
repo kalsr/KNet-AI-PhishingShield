@@ -1,0 +1,931 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KNet AI PhishingShield | Kalsnet Consulting</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: #eaf6ff;
+        line-height: 1.7;
+    }
+
+    header {
+        text-align: center;
+        padding: 55px 20px 40px;
+        background: rgba(0, 0, 0, 0.35);
+        border-bottom: 2px solid #00e6ff;
+    }
+
+    header h1 {
+        color: #00e6ff;
+        font-size: 34px;
+        margin: 0 0 10px;
+    }
+
+    header h2 {
+        color: #ffffff;
+        font-size: 21px;
+        font-weight: 500;
+        margin: 0 0 15px;
+    }
+
+    header p {
+        color: #cceeff;
+        margin: 5px 0;
+    }
+
+    nav {
+        background: #102b36;
+        padding: 14px 10px;
+        text-align: center;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid #00bcd4;
+    }
+
+    nav a {
+        color: #00e6ff;
+        text-decoration: none;
+        margin: 6px 10px;
+        display: inline-block;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    nav a:hover {
+        color: #ffffff;
+    }
+
+    .container {
+        max-width: 1150px;
+        margin: auto;
+        padding: 25px;
+    }
+
+    section {
+        background: rgba(255, 255, 255, 0.07);
+        padding: 28px;
+        margin: 25px 0;
+        border-radius: 12px;
+        border: 1px solid rgba(0, 230, 255, 0.25);
+        box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    section h3 {
+        color: #00e6ff;
+        font-size: 23px;
+        margin-top: 0;
+        border-bottom: 1px solid rgba(0, 230, 255, 0.35);
+        padding-bottom: 10px;
+    }
+
+    section h4 {
+        color: #9cecff;
+        margin-bottom: 6px;
+    }
+
+    p {
+        color: #e4f2f8;
+        margin: 10px 0;
+    }
+
+    ul {
+        padding-left: 24px;
+    }
+
+    li {
+        margin: 8px 0;
+        color: #e4f2f8;
+    }
+
+    strong {
+        color: #ffffff;
+    }
+
+    .highlight {
+        background: rgba(0, 230, 255, 0.09);
+        border-left: 4px solid #00e6ff;
+        padding: 18px;
+        margin: 18px 0;
+        border-radius: 6px;
+    }
+
+    .risk-grid,
+    .benefit-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+        margin-top: 18px;
+    }
+
+    .item-card {
+        background: rgba(0, 0, 0, 0.22);
+        border: 1px solid rgba(0, 230, 255, 0.2);
+        padding: 17px;
+        border-radius: 9px;
+    }
+
+    .item-card h4 {
+        margin-top: 0;
+        color: #00e6ff;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 18px;
+        background: rgba(0, 0, 0, 0.15);
+    }
+
+    th, td {
+        border: 1px solid rgba(0, 230, 255, 0.25);
+        padding: 12px;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    th {
+        background: rgba(0, 230, 255, 0.15);
+        color: #00e6ff;
+    }
+
+    .risk-levels {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+        margin-top: 18px;
+    }
+
+    .risk-level {
+        padding: 15px;
+        border-radius: 8px;
+        text-align: center;
+        background: rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .risk-level h4 {
+        margin: 0 0 5px;
+    }
+
+    .launch-button {
+        display: inline-block;
+        background: linear-gradient(120deg, #087c9c, #00bcd4);
+        color: white;
+        padding: 16px 38px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-size: 17px;
+        font-weight: bold;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        transition: 0.2s;
+    }
+
+    .launch-button:hover {
+        background: #00a6c2;
+        transform: translateY(-2px);
+    }
+
+    footer {
+        text-align: center;
+        padding: 25px;
+        background: rgba(0, 0, 0, 0.35);
+        color: #cceeff;
+        border-top: 1px solid #00bcd4;
+        margin-top: 35px;
+    }
+
+    @media (max-width: 650px) {
+        header h1 {
+            font-size: 27px;
+        }
+
+        .container {
+            padding: 12px;
+        }
+
+        section {
+            padding: 19px;
+        }
+
+        nav a {
+            margin: 5px;
+            font-size: 12px;
+        }
+
+        table {
+            display: block;
+            overflow-x: auto;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>KNet AI PhishingShield</h1>
+    <h2>AI-Powered Phishing, Fraud & Cyber Threat Analysis</h2>
+    <p>Developed by Randy Singh</p>
+    <p><strong>Kalsnet (KNet) Consulting</strong></p>
+    <p>Securing the Future Through AI and Cyber Resilience</p>
+</header>
+
+<nav>
+    <a href="#overview">Overview</a>
+    <a href="#capabilities">Capabilities</a>
+    <a href="#scoring">Risk Scoring</a>
+    <a href="#workflow">How It Works</a>
+    <a href="#security">Security</a>
+    <a href="#tools">Technology</a>
+    <a href="#benefits">Real-World Value</a>
+    <a href="#deployment">Deployment</a>
+    <a href="#launch">Live Demo</a>
+</nav>
+
+<div class="container">
+
+<!-- 1. OVERVIEW -->
+<section id="overview">
+    <h3>1. Application Overview – What KNet AI PhishingShield Does</h3>
+
+    <p>
+        KNet AI PhishingShield, developed by Randy Singh of
+        Kalsnet (KNet) Consulting, is a security analysis platform
+        that helps organizations identify, assess and respond to
+        phishing attacks and the financial fraud that can follow them.
+    </p>
+
+    <p>
+        The application provides a unified approach to examining
+        suspicious activity across email, websites, links, telephone
+        calls, text messages, employee accounts and financial
+        transactions. It evaluates warning signs, calculates risk
+        scores and provides understandable explanations and
+        recommended actions.
+    </p>
+
+    <div class="highlight">
+        <strong>Core Mission:</strong>
+        Give security teams a centralized platform to identify
+        phishing and fraud risks, understand why an activity is
+        suspicious, prioritize response and strengthen organizational
+        cybersecurity defenses.
+    </div>
+</section>
+
+<!-- 2. CAPABILITIES -->
+<section id="capabilities">
+    <h3>2. Ten Major Threat Detection and Analysis Areas</h3>
+
+    <p>
+        The platform addresses ten areas of cybersecurity and fraud
+        risk. Each area examines relevant records against defined
+        warning signs and contributes to the organization's overall
+        threat picture.
+    </p>
+
+    <div class="risk-grid">
+
+        <div class="item-card">
+            <h4>1. AI-Generated Phishing Emails</h4>
+            <p>
+                Identifies suspicious email characteristics, deceptive
+                language, impersonation attempts and other indicators
+                commonly associated with AI-written phishing messages.
+            </p>
+        </div>
+
+        <div class="item-card">
+            <h4>2. Fake Websites and Malicious Links</h4>
+            <p>
+                Examines suspicious web addresses and identifies
+                potentially deceptive domains, harmful links and
+                website names that imitate trusted organizations.
+            </p>
+        </div>
+
+        <div class="item-card">
+            <h4>3. Deepfake Voice and Executive Impersonation</h4>
+            <p>
+                Supports analysis of suspicious calls and reported
+                voice impersonation attempts targeting executives,
+                employees and organizational decision-makers.
+            </p>
+        </div>
+
+        <div class="item-card">
+            <h4>4. SMS and QR Code Scams</h4>
+            <p>
+                Evaluates suspicious text messages and QR code
+                images that may redirect users to fraudulent
+                websites or credential collection pages.
+            </p>
+        </div>
+
+        <div class="item-card">
+            <h4>5. Compromised Employee Accounts</h4>
+            <p>
+                Helps identify suspicious account activity and
+                potential misuse of employee identities or
+                compromised credentials.
+            </p>
+        </div>
+
+        <div class="item-card">
+            <h4>6. Linked Phishing Campaigns</h4>
+            <p>
+                Connects related messages and suspicious records
+                through shared domains, servers, link hosts and
+                attachments to reveal coordinated campaigns.
+            </p>
+        </div>
+
+        <div class="item-card">
+            <h4>7. Incident Response</h4>
+            <p>
+                Helps security personnel prioritize suspicious
+                incidents, review supporting evidence and identify
+                recommended response actions.
+            </p>
+        </div>
+
+        <div class="item-card">
+            <h4>8. Employee Security Awareness Training</h4>
+            <p>
+                Supports targeted employee awareness activities
+                by highlighting common attack techniques and
+                organizational weaknesses.
+            </p>
+        </div>
+
+        <div class="item-card">
+            <h4>9. Invoice and Payment Fraud</h4>
+            <p>
+                Examines suspicious invoices, payment requests
+                and bank-detail changes, helping organizations
+                identify potentially fraudulent transactions.
+            </p>
+        </div>
+
+        <div class="item-card">
+            <h4>10. Future Threat Forecasting</h4>
+            <p>
+                Helps security teams assess emerging risk patterns
+                and prioritize resources toward threats that may
+                become more likely.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- 3. RISK SCORING -->
+<section id="scoring">
+    <h3>3. Risk Scoring, Classification and Explainability</h3>
+
+    <p>
+        In each analysis area, the application examines a record
+        against several clearly defined warning signs. The
+        identified signals are combined into a risk score ranging
+        from 0 to 100.
+    </p>
+
+    <p>
+        The resulting score is classified into four risk levels.
+        Each level is associated with a recommended response so
+        that security personnel can prioritize their attention.
+    </p>
+
+    <div class="risk-levels">
+        <div class="risk-level">
+            <h4>Low</h4>
+            <p>Limited indicators. Routine monitoring may be appropriate.</p>
+        </div>
+
+        <div class="risk-level">
+            <h4>Medium</h4>
+            <p>Some warning signs. Further review is recommended.</p>
+        </div>
+
+        <div class="risk-level">
+            <h4>High</h4>
+            <p>Significant indicators. Prompt investigation is recommended.</p>
+        </div>
+
+        <div class="risk-level">
+            <h4>Critical</h4>
+            <p>Severe indicators. Immediate escalation and response are recommended.</p>
+        </div>
+    </div>
+
+    <div class="highlight">
+        <strong>Explainable Risk Analysis:</strong>
+        The application can explain each score line by line,
+        identifying which warning signal was triggered, what
+        evidence was found, which weakness an attacker might
+        exploit and which security control could address that
+        weakness.
+    </div>
+
+    <p>
+        This approach helps analysts understand the reasoning
+        behind a result rather than relying only on an unexplained
+        automated score.
+    </p>
+</section>
+
+<!-- 4. WORKFLOW -->
+<section id="workflow">
+    <h3>4. How the Application Works</h3>
+
+    <h4>Step 1 – Data Input</h4>
+    <p>
+        Users can work with built-in synthetic demonstration
+        data or upload their own supported records, including
+        tables, saved email files, website addresses and QR
+        code pictures.
+    </p>
+
+    <h4>Step 2 – Threat Signal Examination</h4>
+    <p>
+        The application examines each record for relevant warning
+        signs, such as suspicious wording, deceptive domain names,
+        impersonation indicators, unusual account activity and
+        payment-related risks.
+    </p>
+
+    <h4>Step 3 – Risk Calculation</h4>
+    <p>
+        Identified warning signs contribute to a consolidated
+        risk score between 0 and 100. The result is assigned
+        a Low, Medium, High or Critical classification.
+    </p>
+
+    <h4>Step 4 – Explainable Findings</h4>
+    <p>
+        The platform presents the signals and evidence behind
+        the result, explains potential weaknesses and identifies
+        recommended security controls.
+    </p>
+
+    <h4>Step 5 – Campaign Correlation</h4>
+    <p>
+        Related records can be connected through shared
+        infrastructure and indicators to help analysts recognize
+        broader phishing campaigns rather than treating every
+        message as an isolated event.
+    </p>
+
+    <h4>Step 6 – Dashboard and Reporting</h4>
+    <p>
+        An executive dashboard summarizes risks across all ten
+        analysis areas. Users can review findings and download
+        reports in PDF, Word, text and CSV formats.
+    </p>
+</section>
+
+<!-- 5. PAYMENT PROTECTION -->
+<section id="payment">
+    <h3>5. Sensitive Transaction Protection and Policy Gate</h3>
+
+    <p>
+        One important feature is the policy gate for sensitive
+        requests, particularly wire transfers, invoice payments
+        and changes to bank account details.
+    </p>
+
+    <p>
+        These requests are held for independent verification
+        through a separate communication channel, regardless
+        of the calculated risk score. This provides an additional
+        safeguard against business email compromise, executive
+        impersonation and payment diversion fraud.
+    </p>
+
+    <div class="highlight">
+        <strong>Important Protection:</strong>
+        A low risk score does not automatically authorize a
+        sensitive financial transaction. Independent verification
+        is required before proceeding.
+    </div>
+</section>
+
+<!-- 6. ACCESS CONTROL AND AUDIT -->
+<section id="security">
+    <h3>6. Role-Based Access Control and Audit Trail</h3>
+
+    <h4>Role-Based Access</h4>
+    <p>
+        Access to application functions depends on the user's
+        assigned role. This helps separate routine viewing,
+        analytical work, incident response and administrative
+        responsibilities.
+    </p>
+
+    <table>
+        <tr>
+            <th>User Role</th>
+            <th>Purpose</th>
+        </tr>
+        <tr>
+            <td><strong>Viewer</strong></td>
+            <td>Reviews dashboards, results and authorized reports.</td>
+        </tr>
+        <tr>
+            <td><strong>Analyst</strong></td>
+            <td>Examines suspicious records, evidence and risk findings.</td>
+        </tr>
+        <tr>
+            <td><strong>Incident Responder</strong></td>
+            <td>Reviews incidents and supports investigation and response workflows.</td>
+        </tr>
+        <tr>
+            <td><strong>Administrator</strong></td>
+            <td>Manages application settings, users and administrative functions.</td>
+        </tr>
+    </table>
+
+    <h4>Tamper-Evident Audit Trail</h4>
+    <p>
+        Every important application action is recorded in an
+        audit trail. Each entry is linked cryptographically to
+        the preceding entry using a hash. This makes unauthorized
+        changes to recorded entries detectable.
+    </p>
+
+    <div class="highlight">
+        <strong>Accountability and Traceability:</strong>
+        The linked audit trail supports review of important
+        activities and helps organizations maintain a record
+        of application operations.
+    </div>
+</section>
+
+<!-- 7. TECHNOLOGY -->
+<section id="tools">
+    <h3>7. Development Tools and Technologies</h3>
+
+    <p>
+        KNet AI PhishingShield is developed in Python and uses
+        data analytics, machine learning, graph analysis,
+        visualization and reporting technologies.
+    </p>
+
+    <table>
+        <tr>
+            <th>Technology</th>
+            <th>Purpose and Function</th>
+        </tr>
+
+        <tr>
+            <td><strong>Python</strong></td>
+            <td>
+                Main programming language used to develop
+                the application and its analysis workflows.
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>Streamlit</strong></td>
+            <td>
+                Provides the interactive web interface,
+                including navigation, data displays, forms
+                and tabs.
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>Pandas and NumPy</strong></td>
+            <td>
+                Handle data preparation, cleaning, numerical
+                processing and risk scoring calculations.
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>Plotly</strong></td>
+            <td>
+                Creates interactive charts and visualizations
+                for reviewing threats and risk patterns.
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>Matplotlib</strong></td>
+            <td>
+                Produces concept diagrams, scoring flow diagrams
+                and images used in reports.
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>NetworkX</strong></td>
+            <td>
+                Builds relationship graphs that connect messages
+                sharing servers, domains, link hosts or attachments
+                to help identify related campaigns.
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>Scikit-learn</strong></td>
+            <td>
+                Trains a Random Forest model that provides a
+                supplementary assessment of emails without
+                replacing the primary risk score.
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>OpenCV</strong></td>
+            <td>
+                Processes QR code pictures and supports creation
+                of harmless sample QR codes.
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>Python Email Parser</strong></td>
+            <td>
+                Reads saved email files for analysis without
+                opening their links or attachments.
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>difflib</strong></td>
+            <td>
+                Measures similarity between website names and
+                protected or trusted names to help identify
+                possible domain impersonation.
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>hashlib</strong></td>
+            <td>
+                Creates cryptographic hashes used to link
+                audit trail entries and make alterations detectable.
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>ReportLab</strong></td>
+            <td>
+                Generates downloadable PDF reports.
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>python-docx</strong></td>
+            <td>
+                Generates downloadable Microsoft Word reports.
+            </td>
+        </tr>
+    </table>
+</section>
+
+<!-- 8. REPORTING -->
+<section id="reporting">
+    <h3>8. Executive Dashboard and Reporting</h3>
+
+    <p>
+        The executive dashboard provides a consolidated view
+        of cybersecurity and fraud risks across all ten
+        analysis areas. It helps management and security teams
+        understand the overall risk picture and identify areas
+        requiring additional attention.
+    </p>
+
+    <p>
+        The application supports report downloads in the
+        following formats:
+    </p>
+
+    <ul>
+        <li><strong>PDF:</strong> Shareable and printable reports.</li>
+        <li><strong>Word:</strong> Editable reports for documentation and review.</li>
+        <li><strong>Text:</strong> Simple text-based findings and summaries.</li>
+        <li><strong>CSV:</strong> Structured data for additional analysis.</li>
+    </ul>
+</section>
+
+<!-- 9. REAL-WORLD VALUE -->
+<section id="benefits">
+    <h3>9. Real-World Value and Organizational Benefits</h3>
+
+    <p>
+        Cyber attackers increasingly use artificial intelligence
+        to write convincing messages, imitate voices and create
+        copies of legitimate websites. Traditional warning signs,
+        such as poor spelling and obvious grammar mistakes, are
+        no longer sufficient to protect employees and organizations.
+    </p>
+
+    <p>
+        KNet AI PhishingShield provides security teams with one
+        place to examine threats across email, websites, phones,
+        employee accounts and financial transactions. Instead
+        of relying on a black-box result, analysts can understand
+        why an item was flagged and what evidence supports the
+        finding.
+    </p>
+
+    <div class="benefit-grid">
+
+        <div class="item-card">
+            <h4>Improved Threat Visibility</h4>
+            <p>
+                Consolidates multiple phishing and fraud risk
+                areas into a unified analysis platform.
+            </p>
+        </div>
+
+        <div class="item-card">
+            <h4>Reduced Financial Exposure</h4>
+            <p>
+                Payment fraud checks and independent verification
+                requirements help protect against fraudulent
+                transfers and bank-detail changes.
+            </p>
+        </div>
+
+        <div class="item-card">
+            <h4>Faster Campaign Identification</h4>
+            <p>
+                Links related phishing records to help teams
+                recognize and investigate coordinated attacks.
+            </p>
+        </div>
+
+        <div class="item-card">
+            <h4>Explainable Security Decisions</h4>
+            <p>
+                Provides evidence and signal-level explanations
+                so analysts can understand why risks were identified.
+            </p>
+        </div>
+
+        <div class="item-card">
+            <h4>Better Employee Awareness</h4>
+            <p>
+                Supports targeted awareness training based on
+                observed attack techniques and organizational
+                weaknesses.
+            </p>
+        </div>
+
+        <div class="item-card">
+            <h4>More Effective Resource Planning</h4>
+            <p>
+                Threat forecasting helps security teams direct
+                limited time and resources toward emerging risks.
+            </p>
+        </div>
+
+        <div class="item-card">
+            <h4>Accountability and Oversight</h4>
+            <p>
+                Role-based access and tamper-evident audit
+                records support organizational accountability.
+            </p>
+        </div>
+
+        <div class="item-card">
+            <h4>Executive-Level Awareness</h4>
+            <p>
+                Consolidated dashboards and downloadable reports
+                help communicate risk to management and leadership.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- 10. POTENTIAL USERS -->
+<section id="users">
+    <h3>10. Potential Government and Industry Users</h3>
+
+    <p>
+        The application is particularly relevant to organizations
+        that manage large workforces, sensitive information,
+        financial transactions and mission-critical systems.
+    </p>
+
+    <ul>
+        <li><strong>Federal and Defense Agencies:</strong> Protecting government personnel, communications and sensitive operations.</li>
+        <li><strong>State and Local Governments:</strong> Reducing phishing, identity misuse and financial fraud risks.</li>
+        <li><strong>Healthcare Organizations:</strong> Helping protect patient information, employee accounts and financial workflows.</li>
+        <li><strong>Financial Institutions and Banks:</strong> Supporting analysis of impersonation, payment fraud and suspicious communications.</li>
+        <li><strong>Enterprise Security Teams:</strong> Improving visibility, investigation and reporting across organizational cybersecurity operations.</li>
+    </ul>
+</section>
+
+<!-- 11. DEPLOYMENT AND MATURITY -->
+<section id="deployment">
+    <h3>11. Current Application Status and Future Integration</h3>
+
+    <p>
+        KNet AI PhishingShield is currently a demonstration
+        and analysis prototype. It demonstrates how multiple
+        threat categories, risk scoring, explainable findings,
+        campaign correlation, access controls and reporting
+        can be brought together in one application.
+    </p>
+
+    <p>
+        Its scoring weights and thresholds need to be evaluated
+        and tuned using each organization's approved data and
+        operational requirements. The prototype should not be
+        treated as a production enforcement system without
+        additional validation, security assessment and deployment
+        preparation.
+    </p>
+
+    <p>
+        Operational deployment would require secure integrations
+        with relevant organizational systems, potentially including:
+    </p>
+
+    <ul>
+        <li>Email security gateways and mail platforms.</li>
+        <li>Identity and access management systems.</li>
+        <li>Web proxies and URL security services.</li>
+        <li>Security Information and Event Management (SIEM) platforms.</li>
+        <li>Security orchestration and incident response systems.</li>
+        <li>Approved organizational data sources and reporting environments.</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>Deployment Objective:</strong>
+        Progress from a demonstration prototype toward a
+        validated, securely integrated cybersecurity analysis
+        capability that can support organizational security
+        operations and mission requirements.
+    </div>
+</section>
+
+<!-- 12. LIVE DEMO -->
+<section id="launch">
+    <h3>12. Application Demo and Live Access</h3>
+
+    <p>
+        Experience KNet AI PhishingShield through the live
+        interactive demonstration developed by Randy Singh
+        of Kalsnet (KNet) Consulting.
+    </p>
+
+    <p>
+        Explore the application's phishing and fraud analysis
+        capabilities, risk scoring, threat assessment,
+        dashboards and reporting features.
+    </p>
+
+    <div class="highlight" style="text-align:center; padding:30px;">
+        <h4 style="font-size:21px; color:#00e6ff;">
+            KNet AI PhishingShield – Live Application
+        </h4>
+
+        <p>
+            Launch the application to explore its cybersecurity
+            analysis and threat detection capabilities.
+        </p>
+
+        <a class="launch-button"
+           href="https://o2f2ppwfzsxovqtv2pmk6x.streamlit.app/"
+           target="_blank"
+           rel="noopener noreferrer">
+            LAUNCH LIVE DEMO
+        </a>
+    </div>
+
+    <p style="text-align:center;">
+        <strong>Developed by:</strong> Randy Singh<br>
+        <strong>Organization:</strong> Kalsnet (KNet) Consulting<br>
+        <strong>Application:</strong> KNet AI PhishingShield
+    </p>
+</section>
+
+</div>
+
+<footer>
+    <p><strong>Kalsnet (KNet) Consulting</strong></p>
+    <p>Securing the Future Through AI and Cyber Resilience</p>
+    <p>Developed by Randy Singh</p>
+</footer>
+
+</body>
+</html>
